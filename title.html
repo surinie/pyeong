@@ -136,10 +136,11 @@ html, body {
     <p class="subtitle" id="subtitle">좁은 방에 사는 사람들은 모두 미니멀리스트가 된다.</p>
   </div>
 
-  <button class="start" type="button" aria-label="시작하기">
+  <!-- 시작하기 → 챕터 저장소 주소 (USERNAME 을 깃허브 아이디로 바꾸세요) -->
+<a class="start" href="https://USERNAME.github.io/pyeong-chapter/chapter.html" aria-label="시작하기">
     <span class="bar"></span>
     <span class="label"><span>시</span><span>작</span><span>하</span><span>기</span></span>
-  </button>
+  </a>
 
 <script>
 (() => {
@@ -169,8 +170,8 @@ html, body {
   ];
 
   const MORPH = 1500;   // 변형 시간(ms)
-  const HOLD  = 1400;   // 정지 시간(ms)
-  const TEXT_LEAD = 730; // 변형 완료 몇 ms 전에 텍스트 전환 시작
+  const HOLD  = 2400;   // 정지 시간(ms)
+  const TEXT_LEAD = 400; // 변형 완료 몇 ms 전에 텍스트 전환 시작
 
   const $ = id => document.getElementById(id);
   const qFill = $('qFill'), qLine = $('qLine');
@@ -206,8 +207,8 @@ html, body {
     const tc = Math.acos(R / RX);
     const pc = [cx - RX * Math.cos(tc), cy - RY * Math.sin(tc)];
     const fill = `M${cx - R},${cy}H${cx - RX}A${RX},${RY} 0 0 1 ${pc[0]},${pc[1]}` +
-             `Q${cx},${cy - RY} ${cx},${cy - RY + R}` +
-             `V${cy - R}Q${cx},${cy} ${cx - R},${cy}Z`;
+                 `Q${cx},${cy - RY} ${cx},${cy - RY + R}` +
+                 `V${cy - R}Q${cx},${cy} ${cx - R},${cy}Z`;   // 오른쪽 아래 꼭짓점도 R로
     // 호의 양 끝에 작은 틈
     const t0 = Math.asin(15 / RY);
     const t1 = Math.acos(9 / RX);
@@ -282,9 +283,6 @@ html, body {
   render(scenes[0]);
   requestAnimationFrame(frame);
 })();
-   document.querySelector('.start').addEventListener('click', () => {
-    location.href = 'chapter.html';
-  });
 </script>
 </body>
 </html>
